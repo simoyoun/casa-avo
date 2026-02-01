@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet Taha Mahmoud BELAHMAIDI | Excellence Juridique</title>
+    <meta name="description" content="Cabinet d'Avocat de prestige à Casablanca. Défense souveraine et expertise juridique d'exception.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@100;300;400;600;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0c1d30',
+                        gold: '#c49e5a',
+                        goldLight: '#e0c28d',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --navy: #0c1d30;
+            --gold: #c49e5a;
+        }
+
+        body {
+            background-color: var(--navy);
+            color: white;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--navy); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+        .glass-navy {
+            background: rgba(12, 29, 48, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(196, 158, 90, 0.2);
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(196, 158, 90, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0) brightness(0.6);
+        }
+
+        /* Elite Cursor (Hidden on touch) */
+        #cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            #cursor-outline { display: block; }
+            * { cursor: none !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="font-sans">
+
+    <!-- Custom Cursor -->
+    <div id="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-[100] transition-all duration-700 py-6 md:py-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div id="nav-content" class="flex justify-between items-center transition-all duration-700 px-4">
+                
+                <!-- BRANDING -->
+                <a href="#" class="flex items-center gap-4 md:gap-8 group">
+                    <div class="w-16 h-20 md:w-24 md:h-28">
+                        <svg viewBox="0 0 100 135" class="w-full h-full transition-transform duration-700 group-hover:scale-105">
+                            <!-- T Shape -->
+                            <rect x="15" y="15" width="55" height="5" fill="#c49e5a" /> 
+                            <rect x="15" y="15" width="5" height="100" fill="#c49e5a" /> 
+                            <!-- M Shape -->
+                            <g transform="translate(28, 28)">
+                                <rect x="0" y="0" width="4" height="38" fill="#c49e5a" />
+                                <path d="M4 0 L11 18 L18 0" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                                <rect x="18" y="0" width="4" height="38" fill="#c49e5a" />
+                            </g>
+                            <!-- B Shape -->
+                            <g transform="translate(28, 72)">
+                                <rect x="0" y="0" width="4" height="43" fill="#c49e5a" />
+                                <path d="M4 0 H14 C18 0 20 2 20 7 C20 12 18 14 14 14 H4" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                                <path d="M4 19 H16 C21 19 23 22 23 31 C23 40 21 43 16 43 H4" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                            </g>
+                            <text x="45" y="130" text-anchor="middle" font-family="Inter" font-size="10" font-weight="900" letter-spacing="6" fill="#c49e5a">AVOCAT</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none pt-2">
+                        <span class="text-[10px] md:text-xs font-serif font-bold tracking-[0.3em] text-white/70 uppercase">Taha Mahmoud</span>
+                        <span class="text-xl md:text-[40px] font-serif font-bold text-gold italic uppercase tracking-tighter mt-1 group-hover:text-white transition-colors duration-500">BELAHMAIDI</span>
+                    </div>
+                </a>
+
+                <!-- NAV LINKS -->
+                <div class="hidden lg:flex items-center gap-12">
+                    <a href="#about" class="text-[10px] uppercase tracking-[0.4em] font-bold text-white/50 hover:text-gold transition-all">Cabinet</a>
+                    <a href="#services" class="text-[10px] uppercase tracking-[0.4em] font-bold text-white/50 hover:text-gold transition-all">Répertoire</a>
+                    <a href="#contact" class="px-8 py-3 border border-gold/30 text-gold text-[10px] uppercase tracking-[0.4em] font-bold rounded-full hover:bg-gold hover:text-navy transition-all">Audience</a>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button class="lg:hidden text-gold">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=2070" class="w-full h-full object-cover opacity-30 grayscale contrast-125" alt="Background">
+            <div class="absolute inset-0 bg-gradient-to-tr from-navy via-navy/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
+            <div class="mb-8 inline-flex items-center gap-4 bg-gold/10 border border-gold/30 px-6 py-2 rounded-full backdrop-blur-xl">
+                <span class="text-gold font-bold tracking-[0.5em] uppercase text-[10px]">Cabinet d'avocats de prestige</span>
+            </div>
+            <h1 class="text-5xl md:text-[10rem] font-serif font-bold leading-[0.85] mb-12 tracking-tighter">
+                <span class="block reveal-text">SOUVERAINE</span>
+                <span class="block text-gold italic reveal-text" style="transition-delay: 200ms;">DÉFENSE.</span>
+            </h1>
+            <p class="text-xl md:text-3xl text-slate-300 max-w-3xl italic font-light leading-relaxed reveal-text" style="transition-delay: 400ms;">
+                Nous orchestrons l'excellence pour sécuriser vos intérêts les plus précieux avec une rigueur absolue.
+            </p>
+        </div>
+    </section>
+
+    <!-- ETHOS -->
+    <section id="about" class="py-32 md:py-60 bg-gold text-navy relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
+            <div class="w-px h-32 bg-navy/20 mb-12"></div>
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.6em] mb-12 opacity-60">L'Ethos du Cabinet</h2>
+            <p class="text-3xl md:text-[5.5rem] font-serif italic leading-[1.05] max-w-6xl mb-24">
+                "Le droit est une architecture de <span class="underline decoration-navy/20 underline-offset-8">vérité</span>, nous en sommes les bâtisseurs les plus <span class="text-white">déterminés</span>."
+            </p>
+            <div class="flex flex-col items-center">
+                <span class="text-2xl md:text-3xl font-serif italic font-bold mb-2">Maître Taha Mahmoud BELAHMAIDI</span>
+                <span class="text-[10px] uppercase tracking-[0.5em] font-bold opacity-40">Gardien de vos Intérêts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-32 md:py-60 bg-navy">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="mb-24 md:mb-40">
+                <h2 class="text-gold text-[11px] font-bold uppercase tracking-[0.6em] mb-8">Répertoire Stratégique</h2>
+                <h3 class="text-4xl md:text-9xl font-serif font-bold italic tracking-tighter">
+                    Nos Domaines <br>
+                    <span class="text-gold not-italic">d'Excellence.</span>
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Card 1 -->
+                <div class="service-card group relative h-[600px] rounded-[3rem] overflow-hidden border border-white/10 bg-white/5">
+                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1000" class="absolute inset-0 w-full h-full object-cover opacity-10 grayscale transition-all duration-[2s]" alt="Civil">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"></div>
+                    <div class="relative z-10 h-full p-12 flex flex-col justify-end">
+                        <div class="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center text-2xl mb-8 group-hover:bg-gold group-hover:text-navy transition-all duration-700">⚖️</div>
+                        <h4 class="text-3xl font-serif italic font-bold mb-4 group-hover:text-gold transition-all">Droit Civil</h4>
+                        <p class="text-slate-400 text-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">Expertise complète en contrats et responsabilité civile.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card group relative h-[600px] rounded-[3rem] overflow-hidden border border-white/10 bg-white/5">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1000" class="absolute inset-0 w-full h-full object-cover opacity-10 grayscale transition-all duration-[2s]" alt="Business">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"></div>
+                    <div class="relative z-10 h-full p-12 flex flex-col justify-end">
+                        <div class="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center text-2xl mb-8 group-hover:bg-gold group-hover:text-navy transition-all duration-700">🏢</div>
+                        <h4 class="text-3xl font-serif italic font-bold mb-4 group-hover:text-gold transition-all">Droit des Affaires</h4>
+                        <p class="text-slate-400 text-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">Conseil stratégique pour entreprises et investisseurs.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card group relative h-[600px] rounded-[3rem] overflow-hidden border border-white/10 bg-white/5">
+                    <img src="https://images.unsplash.com/photo-1453948574857-412f584253a5?q=80&w=1000" class="absolute inset-0 w-full h-full object-cover opacity-10 grayscale transition-all duration-[2s]" alt="Criminal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"></div>
+                    <div class="relative z-10 h-full p-12 flex flex-col justify-end">
+                        <div class="w-16 h-16 rounded-2xl bg-gold/20 flex items-center justify-center text-2xl mb-8 group-hover:bg-gold group-hover:text-navy transition-all duration-700">🛡️</div>
+                        <h4 class="text-3xl font-serif italic font-bold mb-4 group-hover:text-gold transition-all">Droit Pénal</h4>
+                        <p class="text-slate-400 text-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-700">Défense rigoureuse devant les juridictions répressives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-32 md:py-60 bg-navy relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-24">
+                <h2 class="text-gold text-[11px] font-bold uppercase tracking-[0.7em] mb-8">Solliciter une Audience</h2>
+                <h3 class="text-4xl md:text-8xl font-serif font-bold italic tracking-tighter">Votre cause mérite <br> <span class="text-gold not-italic">l'excellence.</span></h3>
+            </div>
+
+            <div class="max-w-4xl mx-auto p-12 md:p-20 bg-white/5 backdrop-blur-3xl rounded-[4rem] border border-white/10 shadow-2xl">
+                <form class="space-y-12">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <input type="text" placeholder="Nom Complet" class="w-full bg-transparent border-b border-white/20 py-4 outline-none focus:border-gold transition-all font-serif text-2xl">
+                        <input type="email" placeholder="Adresse Email" class="w-full bg-transparent border-b border-white/20 py-4 outline-none focus:border-gold transition-all font-serif text-2xl">
+                    </div>
+                    <textarea rows="4" placeholder="Votre Message" class="w-full bg-transparent border-b border-white/20 py-4 outline-none focus:border-gold transition-all font-serif text-2xl resize-none"></textarea>
+                    <div class="text-center">
+                        <button class="px-20 py-6 bg-gold text-navy font-bold uppercase tracking-[0.5em] text-xs rounded-full hover:bg-white transition-all shadow-xl">Envoyer la requête</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-24 md:py-48 bg-navy border-t border-gold/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-20 mb-32">
+                <div class="max-w-xl">
+                    <div class="flex items-center gap-10 mb-12">
+                        <div class="w-24 h-32">
+                            <svg viewBox="0 0 100 135" class="w-full h-full">
+                                <rect x="15" y="15" width="55" height="5" fill="#c49e5a" /> 
+                                <rect x="15" y="15" width="5" height="100" fill="#c49e5a" /> 
+                                <g transform="translate(28, 28)">
+                                    <rect x="0" y="0" width="4" height="38" fill="#c49e5a" />
+                                    <path d="M4 0 L11 18 L18 0" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                                    <rect x="18" y="0" width="4" height="38" fill="#c49e5a" />
+                                </g>
+                                <g transform="translate(28, 72)">
+                                    <rect x="0" y="0" width="4" height="43" fill="#c49e5a" />
+                                    <path d="M4 0 H14 C18 0 20 2 20 7 C20 12 18 14 14 14 H4" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                                    <path d="M4 19 H16 C21 19 23 22 23 31 C23 40 21 43 16 43 H4" fill="none" stroke="#c49e5a" stroke-width="4.5" />
+                                </g>
+                                <text x="45" y="130" text-anchor="middle" font-family="Inter" font-size="10" font-weight="900" letter-spacing="6" fill="#c49e5a">AVOCAT</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-[0.85] pt-2">
+                            <span class="text-xl md:text-3xl font-serif font-bold tracking-[0.2em] text-white/60 uppercase">Taha Mahmoud</span>
+                            <span class="text-4xl md:text-[72px] font-serif font-bold text-gold italic uppercase tracking-tighter mt-2">BELAHMAIDI</span>
+                        </div>
+                    </div>
+                    <div class="space-y-8 text-slate-400 text-2xl font-light italic">
+                        <p><span class="text-gold text-[11px] uppercase tracking-widest font-bold not-italic inline-block w-32">Adresse:</span> Gauthier, Casablanca, Maroc</p>
+                        <p><span class="text-gold text-[11px] uppercase tracking-widest font-bold not-italic inline-block w-32">Email:</span> contact@belahmaidi.law</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-gold/10 flex flex-col md:row justify-between items-center text-[10px] text-slate-600 uppercase tracking-[0.6em] font-bold">
+                <div>© 2024 Cabinet BELAHMAIDI. Tous droits réservés.</div>
+                <div class="mt-8 md:mt-0 italic font-serif text-2xl text-gold/20 tracking-normal lowercase">prestige. rigueur. intégrité.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Logic
+        const navbar = document.getElementById('navbar');
+        const navContent = document.getElementById('nav-content');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-navy');
+                navbar.classList.remove('py-10');
+                navbar.classList.add('py-4');
+                navContent.classList.add('bg-navy/40', 'rounded-full', 'px-12', 'py-4', 'border', 'border-gold/20');
+            } else {
+                navbar.classList.remove('glass-navy');
+                navbar.classList.add('py-10');
+                navbar.classList.remove('py-4');
+                navContent.classList.remove('bg-navy/40', 'rounded-full', 'px-12', 'py-4', 'border', 'border-gold/20');
+            }
+        });
+
+        // Reveal Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-text').forEach(el => observer.observe(el));
+
+        // Cursor Logic
+        const cursorOutline = document.getElementById('cursor-outline');
+        document.addEventListener('mousemove', (e) => {
+            cursorOutline.style.left = e.clientX + 'px';
+            cursorOutline.style.top = e.clientY + 'px';
+            cursorOutline.style.transform = 'translate(-50%, -50%)';
+        });
+
+        document.addEventListener('mousedown', () => cursorOutline.style.transform = 'translate(-50%, -50%) scale(0.8)');
+        document.addEventListener('mouseup', () => cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)');
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Cabinet d'Avocat Maroc - Excellence Juridique",
+  "description": "A premium, professional landing page for a Moroccan law firm featuring service listings, contact integration, and an AI legal assistant.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
